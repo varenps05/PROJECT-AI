@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grammar Checker</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Grammar Checker</h1>
+        <form method="POST" class="center-form">
+            <textarea name="sentence" rows="4" cols="50" placeholder="Enter your sentence here..." required></textarea><br>
+            <button type="submit">Process</button>
+        </form>
+
+        {% if sentence %}
+            <h2>Results</h2>
+            <p><strong>Sentence:</strong> {{ sentence }}</p>
+
+            <h3>POS Tags:</h3>
+            <table>
+                <tr>
+                    <th>Word</th>
+                    <th>POS Tag</th>
+                    <th>Description</th>
+                </tr>
+                {% for i in range(words|length) %}
+                    <tr>
+                        <td>{{ words[i] }}</td>
+                        <td>
+                            <span title="{% if tags[i] in pos_descriptions %}{{ pos_descriptions[tags[i]] }}{% else %}No description available{% endif %}">
+                                {{ tags[i] }}
+                            </span>
+                        </td>
+                        <td>
+                            {% if tags[i] in pos_descriptions %}
+                                {{ pos_descriptions[tags[i]] }}
+                            {% else %}
+                                No description available
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </table>
+
+            <h3>Sentence Analysis:</h3>
+            <p><strong>Subject:</strong> {{ subject or "None" }}</p>
+            <p><strong>Verb:</strong> {{ verb or "None" }}</p>
+            {% if obj %}
+                <p><strong>Object:</strong> {{ obj }}</p>
+            {% endif %}
+            {% if complement %}
+                <p><strong>Complement:</strong> {{ complement }}</p>
+            {% endif %}
+            {% if others %}
+                <p><strong>Others:</strong> {{ others }}</p>
+            {% endif %}
+            <p>
+                <strong>Sentence Completeness:</strong> 
+                {% if completeness == "Complete sentence." %}
+                    <span class="complete">{{ completeness }}</span>
+                {% else %}
+                    <span class="incomplete">{{ completeness }}</span>
+                {% endif %}
+            </p>
+        {% endif %}
+    </div>
+
+    <section class="what-is">
+        <div class="container">
+            <h2>What is Grammar Checker?</h2>
+            <p>Our Grammar Checker is an advanced tool developed by our team to analyze the grammatical structure of your sentences. It examines the Part-of-Speech (POS) tags for each word and assesses whether your sentence contains both a subject and a verb. If both elements are present, the sentence is deemed complete and grammatically correct. This ensures that your writing is not only error-free but also structurally sound.</p>
+        </div>
+    </section>
+    <section class="why-choose-us">
+        <div class="container">
+            <h2>Why Choose Us?</h2>
+            <div class="feature-cards">
+                <div class="card">
+                    <h3>Comprehensive POS Analysis</h3>
+                    <p>Our tool meticulously analyzes the Part-of-Speech tags for each word, providing detailed insights into your sentence structure.</p>
+                </div>
+                <div class="card">
+                    <h3>Sentence Completeness Verification</h3>
+                    <p>Ensures that your sentences contain both a subject and a verb, guaranteeing grammatical completeness and correctness.</p>
+                </div>
+                <div class="card">
+                    <h3>User-Friendly Interface</h3>
+                    <p>Designed with simplicity in mind, our interface allows users of all levels to effortlessly check and improve their grammar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <p>Team Members:</p>
+            <div class="team-members">
+                <div class="member">
+                    <p><strong>Name:</strong> Varen Permata Sari</p>
+                    <p><strong>NIM:</strong> 2702240084</p>
+                </div>
+                <div class="member">
+                    <p><strong>Name:</strong> Wandy Reynand Lim</p>
+                    <p><strong>NIM:</strong> 2702243602</p>
+                </div>
+                <div class="member">
+                    <p><strong>Name:</strong> Darren Sumarlim</p>
+                    <p><strong>NIM:</strong> 2702240286</p>
+                </div>
+            </div>
+            <p>&copy; 2024 Grammar Checker Team. All rights reserved.</p>
+            <p>This team created the Grammar Checker tool to help improve your writing. Thanks for using it!</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
